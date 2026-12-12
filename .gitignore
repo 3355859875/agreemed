@@ -1,0 +1,25 @@
+# Data, third-party code, raw results, logs and weights are not part of this repository
+data/
+code/
+logs/
+models/
+results/*
+!results/cappm/
+results/cappm/*
+!results/cappm/audit.json
+!results/cappm/gate_summary.json
+!results/cappm/main_dev_summary.json
+!results/cappm/main_final_summary.json
+!results/cappm/extra_summary.json
+!results/cappm/sensitivity_final.json
+*.pt
+*.pth
+*.bin
+*.safetensors
+
+# Environments and caches
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.env
