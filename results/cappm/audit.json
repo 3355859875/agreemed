@@ -1,0 +1,335 @@
+{
+ "ANM": {
+  "task": "ANM",
+  "classes": 3,
+  "protein_features": 1016,
+  "protein_rows": 898,
+  "mri_rows": 814,
+  "cappm_summary": {
+   "matched_rows_before_dedup": 463,
+   "modality_label_disagreements_removed": 0,
+   "duplicate_visits_removed": 39,
+   "mri_resized_to_72": 0,
+   "out_of_scope_labels_removed": 0,
+   "diagnosis_nonbaseline_non12_rows_excluded": 6
+  },
+  "paired": {
+   "train": 302,
+   "val": 61,
+   "test": 61
+  },
+  "paired_subjects": 272,
+  "conflict_visits": 0,
+  "protein_only": {
+   "train": 18,
+   "val": 3,
+   "test": 2,
+   "new": 448,
+   "no_label": 0,
+   "subjects_new": 385
+  },
+  "mri_only": {
+   "train": 111,
+   "val": 24,
+   "test": 19,
+   "new": 181,
+   "no_label": 0,
+   "subjects_new": 105
+  },
+  "protein_extra_month": {
+   "train": 3,
+   "val": 0,
+   "test": 0,
+   "new": 0,
+   "no_label": 0,
+   "subjects_new": 0
+  },
+  "labels_paired": {
+   "0": 142,
+   "1": 122,
+   "2": 160
+  },
+  "gain": {
+   "mri_agent": 0.8705234159779613,
+   "protein_agent": 1.3002754820936637
+  }
+ },
+ "ANM_early": {
+  "task": "ANM_early",
+  "classes": 3,
+  "protein_features": 1016,
+  "protein_rows": 235,
+  "mri_rows": 293,
+  "cappm_summary": {
+   "matched_rows_before_dedup": 178,
+   "modality_label_disagreements_removed": 0,
+   "duplicate_visits_removed": 26,
+   "mri_resized_to_72": 0,
+   "out_of_scope_labels_removed": 0,
+   "diagnosis_nonbaseline_non12_rows_excluded": 0
+  },
+  "paired": {
+   "train": 108,
+   "val": 22,
+   "test": 22
+  },
+  "paired_subjects": 152,
+  "conflict_visits": 0,
+  "protein_only": {
+   "train": 0,
+   "val": 0,
+   "test": 0,
+   "new": 83,
+   "no_label": 0,
+   "subjects_new": 83
+  },
+  "mri_only": {
+   "train": 0,
+   "val": 0,
+   "test": 0,
+   "new": 110,
+   "no_label": 0,
+   "subjects_new": 110
+  },
+  "protein_extra_month": {
+   "train": 0,
+   "val": 0,
+   "test": 0,
+   "new": 0,
+   "no_label": 0,
+   "subjects_new": 0
+  },
+  "labels_paired": {
+   "0": 59,
+   "1": 35,
+   "2": 58
+  },
+  "gain": {
+   "mri_agent": 0.8461538461538463,
+   "protein_agent": 0.6384615384615384
+  }
+ },
+ "ANM_MMSE": {
+  "task": "ANM_MMSE",
+  "classes": 5,
+  "protein_features": 1016,
+  "protein_rows": 898,
+  "mri_rows": 814,
+  "cappm_summary": {
+   "matched_rows_before_dedup": 466,
+   "modality_label_disagreements_removed": 0,
+   "duplicate_visits_removed": 39,
+   "mri_resized_to_72": 0,
+   "out_of_scope_labels_removed": 0,
+   "diagnosis_nonbaseline_non12_rows_excluded": 0
+  },
+  "paired": {
+   "train": 305,
+   "val": 61,
+   "test": 61
+  },
+  "paired_subjects": 272,
+  "conflict_visits": 0,
+  "protein_only": {
+   "train": 16,
+   "val": 3,
+   "test": 4,
+   "new": 448,
+   "no_label": 0,
+   "subjects_new": 385
+  },
+  "mri_only": {
+   "train": 112,
+   "val": 15,
+   "test": 24,
+   "new": 181,
+   "no_label": 0,
+   "subjects_new": 105
+  },
+  "protein_extra_month": {
+   "train": 0,
+   "val": 0,
+   "test": 0,
+   "new": 0,
+   "no_label": 0,
+   "subjects_new": 0
+  },
+  "labels_paired": {
+   "0": 72,
+   "1": 68,
+   "2": 158,
+   "3": 71,
+   "4": 58
+  },
+  "gain": {
+   "mri_agent": 0.8415300546448088,
+   "protein_agent": 1.2759562841530054
+  }
+ },
+ "ADNI": {
+  "task": "ADNI",
+  "classes": 3,
+  "protein_features": 190,
+  "protein_rows": 1063,
+  "mri_rows": 238,
+  "cappm_summary": {
+   "matched_rows_before_dedup": 155,
+   "modality_label_disagreements_removed": 0,
+   "duplicate_visits_removed": 1,
+   "mri_resized_to_72": 0,
+   "out_of_scope_labels_removed": 0,
+   "diagnosis_nonbaseline_non12_rows_excluded": 0
+  },
+  "paired": {
+   "train": 110,
+   "val": 22,
+   "test": 22
+  },
+  "paired_subjects": 78,
+  "conflict_visits": 0,
+  "protein_only": {
+   "train": 0,
+   "val": 0,
+   "test": 0,
+   "new": 908,
+   "no_label": 0,
+   "subjects_new": 488
+  },
+  "mri_only": {
+   "train": 2,
+   "val": 0,
+   "test": 0,
+   "new": 81,
+   "no_label": 0,
+   "subjects_new": 41
+  },
+  "protein_extra_month": {
+   "train": 0,
+   "val": 0,
+   "test": 0,
+   "new": 0,
+   "no_label": 0,
+   "subjects_new": 0
+  },
+  "labels_paired": {
+   "0": 20,
+   "1": 92,
+   "2": 42
+  },
+  "gain": {
+   "mri_agent": 0.6287878787878789,
+   "protein_agent": 6.878787878787879
+  }
+ },
+ "ADNI_early": {
+  "task": "ADNI_early",
+  "classes": 3,
+  "protein_features": 190,
+  "protein_rows": 496,
+  "mri_rows": 119,
+  "cappm_summary": {
+   "matched_rows_before_dedup": 77,
+   "modality_label_disagreements_removed": 15,
+   "duplicate_visits_removed": 1,
+   "mri_resized_to_72": 61,
+   "out_of_scope_labels_removed": 0,
+   "diagnosis_nonbaseline_non12_rows_excluded": 0
+  },
+  "paired": {
+   "train": 43,
+   "val": 9,
+   "test": 9
+  },
+  "paired_subjects": 61,
+  "conflict_visits": 15,
+  "protein_only": {
+   "train": 0,
+   "val": 0,
+   "test": 0,
+   "new": 420,
+   "no_label": 0,
+   "subjects_new": 420
+  },
+  "mri_only": {
+   "train": 0,
+   "val": 0,
+   "test": 0,
+   "new": 42,
+   "no_label": 0,
+   "subjects_new": 42
+  },
+  "protein_extra_month": {
+   "train": 0,
+   "val": 0,
+   "test": 0,
+   "new": 0,
+   "no_label": 0,
+   "subjects_new": 0
+  },
+  "labels_paired": {
+   "0": 9,
+   "1": 39,
+   "2": 13
+  },
+  "gain": {
+   "mri_agent": 0.8076923076923077,
+   "protein_agent": 8.076923076923077
+  }
+ },
+ "ADNI_MMSE": {
+  "task": "ADNI_MMSE",
+  "classes": 4,
+  "protein_features": 190,
+  "protein_rows": 1063,
+  "mri_rows": 238,
+  "cappm_summary": {
+   "matched_rows_before_dedup": 155,
+   "modality_label_disagreements_removed": 0,
+   "duplicate_visits_removed": 1,
+   "mri_resized_to_72": 0,
+   "out_of_scope_labels_removed": 7,
+   "diagnosis_nonbaseline_non12_rows_excluded": 0
+  },
+  "paired": {
+   "train": 105,
+   "val": 21,
+   "test": 21
+  },
+  "paired_subjects": 78,
+  "conflict_visits": 7,
+  "protein_only": {
+   "train": 0,
+   "val": 0,
+   "test": 0,
+   "new": 877,
+   "no_label": 31,
+   "subjects_new": 488
+  },
+  "mri_only": {
+   "train": 2,
+   "val": 0,
+   "test": 0,
+   "new": 74,
+   "no_label": 7,
+   "subjects_new": 41
+  },
+  "protein_extra_month": {
+   "train": 0,
+   "val": 0,
+   "test": 0,
+   "new": 0,
+   "no_label": 0,
+   "subjects_new": 0
+  },
+  "labels_paired": {
+   "0": 20,
+   "1": 17,
+   "2": 77,
+   "3": 33
+  },
+  "gain": {
+   "mri_agent": 0.6031746031746033,
+   "protein_agent": 6.9603174603174605
+  }
+ }
+}

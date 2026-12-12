@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="410" viewBox="0 0 1000 410">
+  <!-- 附图 M2：实验流程与数据划分。手写 SVG，可用 Inkscape / Illustrator / draw.io 打开编辑。配色与统计图一致。 -->
+  <defs>
+    <style>
+      text { font-family: "PingFang SC", "Arial Unicode MS", sans-serif; fill: #2b2f36; font-size: 12.5px; }
+      .t  { font-size: 14.5px; font-weight: 600; }
+      .h  { font-size: 13.5px; font-weight: 600; }
+      .s  { font-size: 12px; }
+      .xs { font-size: 11.5px; fill: #5f656d; }
+      .c  { text-anchor: middle; }
+      .e  { text-anchor: end; }
+    </style>
+    <marker id="aG" markerWidth="8" markerHeight="8" refX="7.5" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 z" fill="#5f656d"/></marker>
+  </defs>
+  <rect width="1000" height="410" fill="#ffffff"/>
+  <g id="folds">
+    <text class="t" x="20" y="24">CAPPM 的 7 折被试划分（按被试，固定不变）</text>
+    <text class="xs c" x="156" y="48">第 0 折</text>
+    <text class="xs c" x="214" y="48">第 1 折</text>
+    <text class="xs c" x="272" y="48">第 2 折</text>
+    <text class="xs c" x="330" y="48">第 3 折</text>
+    <text class="xs c" x="388" y="48">第 4 折</text>
+    <text class="xs c" x="446" y="48">第 5 折</text>
+    <text class="xs c" x="504" y="48">第 6 折</text>
+    <text class="s e" x="120" y="71.5">开发 r = 1</text>
+    <g><rect x="130" y="56" width="52" height="22" rx="3" fill="#eceef0" stroke="#b6bac0"/><g><path d="M153.5,65.5 V63.5 A2.5,2.5 0 0 1 158.5,63.5 V65.5" fill="none" stroke="#8d939b" stroke-width="1.2"/><rect x="151.5" y="65.5" width="9" height="7" rx="1" fill="#8d939b"/></g><rect x="188" y="56" width="52" height="22" rx="3" fill="#f6d5da" stroke="#d1495b"/><text class="s c" x="214" y="71.5" style="fill:#2b2f36">评估</text><rect x="246" y="56" width="52" height="22" rx="3" fill="#f5ecc7" stroke="#c9a227"/><text class="s c" x="272" y="71.5" style="fill:#2b2f36">验证</text><rect x="304" y="56" width="52" height="22" rx="3" fill="#dbe5f0" stroke="#4c78a8"/><text class="s c" x="330" y="71.5" style="fill:#2b2f36">训练</text><rect x="362" y="56" width="52" height="22" rx="3" fill="#dbe5f0" stroke="#4c78a8"/><text class="s c" x="388" y="71.5" style="fill:#2b2f36">训练</text><rect x="420" y="56" width="52" height="22" rx="3" fill="#dbe5f0" stroke="#4c78a8"/><text class="s c" x="446" y="71.5" style="fill:#2b2f36">训练</text><rect x="478" y="56" width="52" height="22" rx="3" fill="#dbe5f0" stroke="#4c78a8"/><text class="s c" x="504" y="71.5" style="fill:#2b2f36">训练</text></g>
+    <text class="s e" x="120" y="99.5">开发 r = 2</text>
+    <g><rect x="130" y="84" width="52" height="22" rx="3" fill="#eceef0" stroke="#b6bac0"/><g><path d="M153.5,93.5 V91.5 A2.5,2.5 0 0 1 158.5,91.5 V93.5" fill="none" stroke="#8d939b" stroke-width="1.2"/><rect x="151.5" y="93.5" width="9" height="7" rx="1" fill="#8d939b"/></g><rect x="188" y="84" width="52" height="22" rx="3" fill="#dbe5f0" stroke="#4c78a8"/><text class="s c" x="214" y="99.5" style="fill:#2b2f36">训练</text><rect x="246" y="84" width="52" height="22" rx="3" fill="#f6d5da" stroke="#d1495b"/><text class="s c" x="272" y="99.5" style="fill:#2b2f36">评估</text><rect x="304" y="84" width="52" height="22" rx="3" fill="#f5ecc7" stroke="#c9a227"/><text class="s c" x="330" y="99.5" style="fill:#2b2f36">验证</text><rect x="362" y="84" width="52" height="22" rx="3" fill="#dbe5f0" stroke="#4c78a8"/><text class="s c" x="388" y="99.5" style="fill:#2b2f36">训练</text><rect x="420" y="84" width="52" height="22" rx="3" fill="#dbe5f0" stroke="#4c78a8"/><text class="s c" x="446" y="99.5" style="fill:#2b2f36">训练</text><rect x="478" y="84" width="52" height="22" rx="3" fill="#dbe5f0" stroke="#4c78a8"/><text class="s c" x="504" y="99.5" style="fill:#2b2f36">训练</text></g>
+    <text class="s e" x="120" y="127.5">开发 r = 3</text>
+    <g><rect x="130" y="112" width="52" height="22" rx="3" fill="#eceef0" stroke="#b6bac0"/><g><path d="M153.5,121.5 V119.5 A2.5,2.5 0 0 1 158.5,119.5 V121.5" fill="none" stroke="#8d939b" stroke-width="1.2"/><rect x="151.5" y="121.5" width="9" height="7" rx="1" fill="#8d939b"/></g><rect x="188" y="112" width="52" height="22" rx="3" fill="#dbe5f0" stroke="#4c78a8"/><text class="s c" x="214" y="127.5" style="fill:#2b2f36">训练</text><rect x="246" y="112" width="52" height="22" rx="3" fill="#dbe5f0" stroke="#4c78a8"/><text class="s c" x="272" y="127.5" style="fill:#2b2f36">训练</text><rect x="304" y="112" width="52" height="22" rx="3" fill="#f6d5da" stroke="#d1495b"/><text class="s c" x="330" y="127.5" style="fill:#2b2f36">评估</text><rect x="362" y="112" width="52" height="22" rx="3" fill="#f5ecc7" stroke="#c9a227"/><text class="s c" x="388" y="127.5" style="fill:#2b2f36">验证</text><rect x="420" y="112" width="52" height="22" rx="3" fill="#dbe5f0" stroke="#4c78a8"/><text class="s c" x="446" y="127.5" style="fill:#2b2f36">训练</text><rect x="478" y="112" width="52" height="22" rx="3" fill="#dbe5f0" stroke="#4c78a8"/><text class="s c" x="504" y="127.5" style="fill:#2b2f36">训练</text></g>
+    <text class="s e" x="120" y="155.5">开发 r = 4</text>
+    <g><rect x="130" y="140" width="52" height="22" rx="3" fill="#eceef0" stroke="#b6bac0"/><g><path d="M153.5,149.5 V147.5 A2.5,2.5 0 0 1 158.5,147.5 V149.5" fill="none" stroke="#8d939b" stroke-width="1.2"/><rect x="151.5" y="149.5" width="9" height="7" rx="1" fill="#8d939b"/></g><rect x="188" y="140" width="52" height="22" rx="3" fill="#dbe5f0" stroke="#4c78a8"/><text class="s c" x="214" y="155.5" style="fill:#2b2f36">训练</text><rect x="246" y="140" width="52" height="22" rx="3" fill="#dbe5f0" stroke="#4c78a8"/><text class="s c" x="272" y="155.5" style="fill:#2b2f36">训练</text><rect x="304" y="140" width="52" height="22" rx="3" fill="#dbe5f0" stroke="#4c78a8"/><text class="s c" x="330" y="155.5" style="fill:#2b2f36">训练</text><rect x="362" y="140" width="52" height="22" rx="3" fill="#f6d5da" stroke="#d1495b"/><text class="s c" x="388" y="155.5" style="fill:#2b2f36">评估</text><rect x="420" y="140" width="52" height="22" rx="3" fill="#f5ecc7" stroke="#c9a227"/><text class="s c" x="446" y="155.5" style="fill:#2b2f36">验证</text><rect x="478" y="140" width="52" height="22" rx="3" fill="#dbe5f0" stroke="#4c78a8"/><text class="s c" x="504" y="155.5" style="fill:#2b2f36">训练</text></g>
+    <text class="s e" x="120" y="183.5">开发 r = 5</text>
+    <g><rect x="130" y="168" width="52" height="22" rx="3" fill="#eceef0" stroke="#b6bac0"/><g><path d="M153.5,177.5 V175.5 A2.5,2.5 0 0 1 158.5,175.5 V177.5" fill="none" stroke="#8d939b" stroke-width="1.2"/><rect x="151.5" y="177.5" width="9" height="7" rx="1" fill="#8d939b"/></g><rect x="188" y="168" width="52" height="22" rx="3" fill="#dbe5f0" stroke="#4c78a8"/><text class="s c" x="214" y="183.5" style="fill:#2b2f36">训练</text><rect x="246" y="168" width="52" height="22" rx="3" fill="#dbe5f0" stroke="#4c78a8"/><text class="s c" x="272" y="183.5" style="fill:#2b2f36">训练</text><rect x="304" y="168" width="52" height="22" rx="3" fill="#dbe5f0" stroke="#4c78a8"/><text class="s c" x="330" y="183.5" style="fill:#2b2f36">训练</text><rect x="362" y="168" width="52" height="22" rx="3" fill="#dbe5f0" stroke="#4c78a8"/><text class="s c" x="388" y="183.5" style="fill:#2b2f36">训练</text><rect x="420" y="168" width="52" height="22" rx="3" fill="#f6d5da" stroke="#d1495b"/><text class="s c" x="446" y="183.5" style="fill:#2b2f36">评估</text><rect x="478" y="168" width="52" height="22" rx="3" fill="#f5ecc7" stroke="#c9a227"/><text class="s c" x="504" y="183.5" style="fill:#2b2f36">验证</text></g>
+    <text class="s e" x="120" y="211.5">开发 r = 6</text>
+    <g><rect x="130" y="196" width="52" height="22" rx="3" fill="#eceef0" stroke="#b6bac0"/><g><path d="M153.5,205.5 V203.5 A2.5,2.5 0 0 1 158.5,203.5 V205.5" fill="none" stroke="#8d939b" stroke-width="1.2"/><rect x="151.5" y="205.5" width="9" height="7" rx="1" fill="#8d939b"/></g><rect x="188" y="196" width="52" height="22" rx="3" fill="#f5ecc7" stroke="#c9a227"/><text class="s c" x="214" y="211.5" style="fill:#2b2f36">验证</text><rect x="246" y="196" width="52" height="22" rx="3" fill="#dbe5f0" stroke="#4c78a8"/><text class="s c" x="272" y="211.5" style="fill:#2b2f36">训练</text><rect x="304" y="196" width="52" height="22" rx="3" fill="#dbe5f0" stroke="#4c78a8"/><text class="s c" x="330" y="211.5" style="fill:#2b2f36">训练</text><rect x="362" y="196" width="52" height="22" rx="3" fill="#dbe5f0" stroke="#4c78a8"/><text class="s c" x="388" y="211.5" style="fill:#2b2f36">训练</text><rect x="420" y="196" width="52" height="22" rx="3" fill="#dbe5f0" stroke="#4c78a8"/><text class="s c" x="446" y="211.5" style="fill:#2b2f36">训练</text><rect x="478" y="196" width="52" height="22" rx="3" fill="#f6d5da" stroke="#d1495b"/><text class="s c" x="504" y="211.5" style="fill:#2b2f36">评估</text></g>
+    <path d="M20,230 H530" stroke="#c9ccd1" stroke-dasharray="3 3"/>
+    <text class="h e" x="120" y="253.5">最终测试</text>
+    <g><rect x="130" y="238" width="52" height="22" rx="3" fill="#d1495b" stroke="#d1495b"/><text class="s c" x="156" y="253.5" style="fill:#ffffff">测试</text><rect x="188" y="238" width="52" height="22" rx="3" fill="#f5ecc7" stroke="#c9a227"/><text class="s c" x="214" y="253.5" style="fill:#2b2f36">验证</text><rect x="246" y="238" width="52" height="22" rx="3" fill="#dbe5f0" stroke="#4c78a8"/><text class="s c" x="272" y="253.5" style="fill:#2b2f36">训练</text><rect x="304" y="238" width="52" height="22" rx="3" fill="#dbe5f0" stroke="#4c78a8"/><text class="s c" x="330" y="253.5" style="fill:#2b2f36">训练</text><rect x="362" y="238" width="52" height="22" rx="3" fill="#dbe5f0" stroke="#4c78a8"/><text class="s c" x="388" y="253.5" style="fill:#2b2f36">训练</text><rect x="420" y="238" width="52" height="22" rx="3" fill="#dbe5f0" stroke="#4c78a8"/><text class="s c" x="446" y="253.5" style="fill:#2b2f36">训练</text><rect x="478" y="238" width="52" height="22" rx="3" fill="#dbe5f0" stroke="#4c78a8"/><text class="s c" x="504" y="253.5" style="fill:#2b2f36">训练</text></g>
+    <path d="M540,56 q6,0 6,6 V131.0 q0,6 6,6 q-6,0 -6,6 V212 q0,6 -6,6" fill="none" stroke="#5f656d" stroke-width="1.1"/>
+    <text class="h" x="560" y="123.0">开发阶段</text>
+    <text class="s" x="560" y="141.0">6 轮轮换，每轮 3 个种子</text>
+    <text class="xs" x="560" y="159.0">可行性、主实验、补充实验共用</text>
+    <text class="s" x="545" y="253.5">第 0 折只在这里用一次，5 个种子</text>
+    <rect x="130" y="266" width="16" height="12" rx="2" fill="#dbe5f0" stroke="#4c78a8"/>
+    <text class="xs" x="151" y="276">训练</text>
+    <rect x="196.0" y="266" width="16" height="12" rx="2" fill="#f5ecc7" stroke="#c9a227"/>
+    <text class="xs" x="217.0" y="276">内部验证</text>
+    <rect x="285.0" y="266" width="16" height="12" rx="2" fill="#f6d5da" stroke="#d1495b"/>
+    <text class="xs" x="306.0" y="276">评估</text>
+    <rect x="351.0" y="266" width="16" height="12" rx="2" fill="#eceef0" stroke="#b6bac0"/>
+    <text class="xs" x="372.0" y="276">测试折（封存）</text>
+    <rect x="474.5" y="266" width="16" height="12" rx="2" fill="#d1495b" stroke="#d1495b"/>
+    <text class="xs" x="495.5" y="276">最终测试</text>
+  </g>
+  <g id="unpaired">
+    <rect x="762" y="36" width="228" height="262" rx="8" fill="#f6f7f8" stroke="#c9ccd1"/>
+    <text class="h c" x="876.0" y="58">单模态访视也按被试归折</text>
+    <rect x="774" y="72" width="110" height="20" rx="10" fill="#dbe5f0" stroke="#4c78a8"/><text class="s c" x="829.0" y="86">训练折的被试</text>
+    <rect x="774" y="100" width="44" height="20" rx="10" fill="#eef0f2" stroke="#5f656d"/><text class="xs c" x="796.0" y="114">配对</text><rect x="824" y="100" width="70" height="20" rx="10" fill="#ece8f6" stroke="#7f6eb5"/><text class="xs c" x="859.0" y="114">只有 MRI</text><rect x="900" y="100" width="70" height="20" rx="10" fill="#fbeee2" stroke="#e08a3c"/><text class="xs c" x="935.0" y="114">只有蛋白</text>
+    <text class="s" x="774" y="138" style="fill:#4c78a8">✓ 都进训练</text>
+    <text class="xs" x="774" y="156">调解智能体只用其中的配对访视</text>
+    <rect x="774" y="176" width="176" height="20" rx="10" fill="#f6d5da" stroke="#d1495b"/><text class="s c" x="862.0" y="190">评估 / 验证 / 测试折的被试</text>
+    <rect x="774" y="204" width="44" height="20" rx="10" fill="#eef0f2" stroke="#5f656d"/><text class="xs c" x="796.0" y="218">配对</text><rect x="824" y="204" width="70" height="20" rx="10" fill="#ece8f6" stroke="#7f6eb5"/><text class="xs c" x="859.0" y="218">只有 MRI</text><rect x="900" y="204" width="70" height="20" rx="10" fill="#fbeee2" stroke="#e08a3c"/><text class="xs c" x="935.0" y="218">只有蛋白</text>
+    <path d="M822,201 L972,227 M972,201 L822,227" stroke="#d1495b" stroke-width="1.4"/>
+    <text class="s" x="774" y="244" style="fill:#d1495b">✗ 单模态访视不进训练</text>
+    <text class="xs" x="774" y="262">评估折的这类访视只用于缺模态测试</text>
+    <text class="xs" x="774" y="278">（代码里有断言检查）</text>
+  </g>
+  <g id="pipeline">
+    <text class="t" x="20" y="318">实验流程</text>
+    <g><rect x="92" y="307" width="11" height="14" rx="1.5" fill="#ffffff" stroke="#5f656d" stroke-width="1"/><rect x="95" y="305" width="5" height="4" rx="1" fill="#5f656d"/><path d="M94.5,313 H100.5 M94.5,316 H100.5 M94.5,319 H98.5" stroke="#5f656d" stroke-width="0.9"/></g>
+    <text class="xs" x="108" y="318">= 运行前登记要回答的问题和判定标准，跑完不改</text>
+    <rect x="20" y="332" width="176" height="66" rx="6" fill="#ffffff" stroke="#8d939b" stroke-width="1.2"/>
+    <g><rect x="178" y="340" width="11" height="14" rx="1.5" fill="#ffffff" stroke="#5f656d" stroke-width="1"/><rect x="181" y="338" width="5" height="4" rx="1" fill="#5f656d"/><path d="M180.5,346 H186.5 M180.5,349 H186.5 M180.5,352 H184.5" stroke="#5f656d" stroke-width="0.9"/></g>
+    <text class="h c" x="102.0" y="353">数据审计</text>
+    <text class="s c" x="108.0" y="372">配对、冲突、单模态访视计数</text>
+    <text class="xs c" x="108.0" y="389">不训练，先确认前提成立</text>
+    <path d="M197,365.0 H214" stroke="#5f656d" stroke-width="1.3" marker-end="url(#aG)"/>
+    <rect x="216" y="332" width="176" height="66" rx="6" fill="#ffffff" stroke="#8d939b" stroke-width="1.2"/>
+    <g><rect x="374" y="340" width="11" height="14" rx="1.5" fill="#ffffff" stroke="#5f656d" stroke-width="1"/><rect x="377" y="338" width="5" height="4" rx="1" fill="#5f656d"/><path d="M376.5,346 H382.5 M376.5,349 H382.5 M376.5,352 H380.5" stroke="#5f656d" stroke-width="0.9"/></g>
+    <text class="h c" x="298.0" y="353">可行性实验</text>
+    <text class="s c" x="304.0" y="372">C / P / U，6 轮 × 3 种子</text>
+    <text class="xs c" x="304.0" y="389">判定：5/6 任务达标 → 过</text>
+    <path d="M393,365.0 H410" stroke="#5f656d" stroke-width="1.3" marker-end="url(#aG)"/>
+    <rect x="412" y="332" width="176" height="66" rx="6" fill="#ffffff" stroke="#8d939b" stroke-width="1.2"/>
+    <g><rect x="570" y="340" width="11" height="14" rx="1.5" fill="#ffffff" stroke="#5f656d" stroke-width="1"/><rect x="573" y="338" width="5" height="4" rx="1" fill="#5f656d"/><path d="M572.5,346 H578.5 M572.5,349 H578.5 M572.5,352 H576.5" stroke="#5f656d" stroke-width="0.9"/></g>
+    <text class="h c" x="494.0" y="353">主实验 · 开发阶段</text>
+    <text class="s c" x="500.0" y="372">对照与候选融合规则</text>
+    <text class="xs c" x="500.0" y="389">按登记规则选定：协商</text>
+    <path d="M589,365.0 H606" stroke="#5f656d" stroke-width="1.3" marker-end="url(#aG)"/>
+    <rect x="608" y="332" width="176" height="66" rx="6" fill="#ffffff" stroke="#8d939b" stroke-width="1.2"/>
+    <g><rect x="766" y="340" width="11" height="14" rx="1.5" fill="#ffffff" stroke="#5f656d" stroke-width="1"/><rect x="769" y="338" width="5" height="4" rx="1" fill="#5f656d"/><path d="M768.5,346 H774.5 M768.5,349 H774.5 M768.5,352 H772.5" stroke="#5f656d" stroke-width="0.9"/></g>
+    <text class="h c" x="690.0" y="353">补充实验</text>
+    <text class="s c" x="696.0" y="372">LLM 知识智能体：不纳入</text>
+    <text class="xs c" x="696.0" y="389">剂量–效应（描述性）</text>
+    <path d="M785,365.0 H802" stroke="#5f656d" stroke-width="1.3" marker-end="url(#aG)"/>
+    <rect x="804" y="332" width="176" height="66" rx="6" fill="#fbe9ec" stroke="#d1495b" stroke-width="1.5"/>
+    <g><rect x="962" y="340" width="11" height="14" rx="1.5" fill="#ffffff" stroke="#5f656d" stroke-width="1"/><rect x="965" y="338" width="5" height="4" rx="1" fill="#5f656d"/><path d="M964.5,346 H970.5 M964.5,349 H970.5 M964.5,352 H968.5" stroke="#5f656d" stroke-width="0.9"/></g>
+    <text class="h c" x="886.0" y="353">最终测试</text>
+    <text class="s c" x="892.0" y="372">第 0 折，5 个种子，只跑一次</text>
+    <text class="xs c" x="892.0" y="389">配对 bootstrap，2000 次</text>
+  </g>
+</svg>

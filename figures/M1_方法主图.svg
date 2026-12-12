@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="450" viewBox="0 0 1000 450">
+  <!-- 主图 M1：方法总览。手写 SVG，可用 Inkscape / Illustrator / draw.io 打开编辑。
+       配色与统计图一致：灰 #8d939b CAPPM，蓝 #4c78a8 调解，紫 #7f6eb5 MRI，橙 #e08a3c 蛋白，红 #d1495b 协商，金 #c9a227 LLM 知识 -->
+  <defs>
+    <style>
+      text { font-family: "PingFang SC", "Arial Unicode MS", sans-serif; fill: #2b2f36; font-size: 12.5px; }
+      .t  { font-size: 15px; font-weight: 600; }
+      .h  { font-size: 13.5px; font-weight: 600; }
+      .s  { font-size: 12px; }
+      .xs { font-size: 11.5px; fill: #5f656d; }
+      .c  { text-anchor: middle; }
+      .e  { text-anchor: end; }
+      .i  { font-style: italic; font-family: "Times New Roman", "PingFang SC", serif; font-size: 13.5px; }
+      .sub { font-size: 9.5px; font-style: normal; font-family: "PingFang SC", sans-serif; }
+    </style>
+    <marker id="aG" markerWidth="8" markerHeight="8" refX="7.5" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 z" fill="#5f656d"/></marker>
+    <marker id="aP" markerWidth="8" markerHeight="8" refX="7.5" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 z" fill="#7f6eb5"/></marker>
+    <marker id="aO" markerWidth="8" markerHeight="8" refX="7.5" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 z" fill="#e08a3c"/></marker>
+    <marker id="aB" markerWidth="8" markerHeight="8" refX="7.5" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 z" fill="#4c78a8"/></marker>
+    <marker id="aR" markerWidth="8" markerHeight="8" refX="7.5" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 z" fill="#d1495b"/></marker>
+    <marker id="aY" markerWidth="8" markerHeight="8" refX="7.5" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 z" fill="#c9a227"/></marker>
+  </defs>
+
+  <rect width="1000" height="450" fill="#ffffff"/>
+
+  <!-- ===================== 左：CAPPM（被替换的部分） ===================== -->
+  <g id="cappm">
+    <rect x="8" y="8" width="318" height="434" rx="8" fill="#f6f7f8" stroke="#c9ccd1"/>
+    <text class="t c" x="167" y="31" style="fill:#5f656d">CAPPM（被替换的部分）</text>
+
+    <!-- 输入：MRI 切片 -->
+    <rect x="62" y="50" width="32" height="32" rx="3" fill="#ece8f6" stroke="#7f6eb5"/>
+    <rect x="55" y="57" width="32" height="32" rx="3" fill="#ece8f6" stroke="#7f6eb5"/>
+    <rect x="48" y="64" width="32" height="32" rx="3" fill="#ece8f6" stroke="#7f6eb5"/>
+    <ellipse cx="64" cy="80" rx="9" ry="11" fill="none" stroke="#7f6eb5" stroke-width="1.2"/>
+    <path d="M64,70 V90" stroke="#7f6eb5" stroke-width="0.8"/>
+    <text class="s c" x="72" y="114">MRI 3×72×72</text>
+
+    <!-- 输入：蛋白向量 -->
+    <rect x="148" y="48" width="16" height="50" rx="2" fill="#fbeee2" stroke="#e08a3c"/>
+    <path d="M148,56 H164 M148,64 H164 M148,72 H164 M148,80 H164 M148,88 H164" stroke="#e08a3c" stroke-width="0.7"/>
+    <text class="s c" x="156" y="114">蛋白向量</text>
+
+    <!-- 被丢弃的单模态访视 -->
+    <rect x="204" y="50" width="104" height="22" rx="11" fill="#ffffff" stroke="#b6bac0"/>
+    <text class="xs c" x="256" y="65">只有 MRI 的访视</text>
+    <rect x="204" y="78" width="104" height="22" rx="11" fill="#ffffff" stroke="#b6bac0"/>
+    <text class="xs c" x="256" y="93">只有蛋白的访视</text>
+    <path d="M200,46 L312,104 M312,46 L200,104" stroke="#b6bac0" stroke-width="1.6"/>
+    <text class="xs c" x="256" y="118">全部丢弃</text>
+
+    <!-- 只保留配对访视 -->
+    <path d="M24,130 H310 L240,162 H94 Z" fill="#e6e8eb" stroke="#8d939b"/>
+    <text class="s c" x="167" y="150">∩ 只保留两种模态都有的访视</text>
+
+    <!-- 编码器 -->
+    <path d="M128,162 L92,178" stroke="#5f656d" stroke-width="1.2" marker-end="url(#aG)"/>
+    <path d="M206,162 L242,178" stroke="#5f656d" stroke-width="1.2" marker-end="url(#aG)"/>
+    <rect x="26" y="180" width="132" height="42" rx="5" fill="#ece8f6" stroke="#7f6eb5" stroke-width="1.3"/>
+    <text class="h c" x="92" y="198">MRI 编码器</text>
+    <text class="s c" x="92" y="215">多尺度 CNN + SE</text>
+    <rect x="176" y="180" width="132" height="42" rx="5" fill="#fbeee2" stroke="#e08a3c" stroke-width="1.3"/>
+    <text class="h c" x="242" y="198">蛋白编码器</text>
+    <text class="s c" x="242" y="215">4 层 MLP</text>
+
+    <!-- 单 token -->
+    <path d="M92,222 V234" stroke="#7f6eb5" stroke-width="1.2" marker-end="url(#aP)"/>
+    <path d="M242,222 V234" stroke="#e08a3c" stroke-width="1.2" marker-end="url(#aO)"/>
+    <rect x="85" y="236" width="14" height="14" fill="#7f6eb5"/>
+    <rect x="235" y="236" width="14" height="14" fill="#e08a3c"/>
+    <text class="xs e" x="80" y="248">64 维 token</text>
+    <text class="xs" x="254" y="248">64 维 token</text>
+    <path d="M92,250 V264" stroke="#7f6eb5" stroke-width="1.2" marker-end="url(#aP)"/>
+    <path d="M242,250 V264" stroke="#e08a3c" stroke-width="1.2" marker-end="url(#aO)"/>
+
+    <!-- 融合 Transformer -->
+    <rect x="36" y="266" width="262" height="52" rx="6" fill="#dfe2e6" stroke="#8d939b" stroke-width="1.6"/>
+    <text class="h c" x="167" y="288">HEALNet 融合 Transformer</text>
+    <text class="s c" x="167" y="307">深度 3 的交叉注意力（两个单 token）</text>
+
+    <path d="M167,318 V332" stroke="#5f656d" stroke-width="1.2" marker-end="url(#aG)"/>
+    <rect x="87" y="334" width="160" height="26" rx="5" fill="#ffffff" stroke="#8d939b"/>
+    <text class="s c" x="167" y="352">诊断 CTL / MCI / AD</text>
+
+    <text class="xs" x="24" y="390">· 训练：MMPareto 只处理整批梯度冲突</text>
+    <text class="xs" x="24" y="408">· 缺一种模态：只能退回单模态辅助头</text>
+    <text class="xs" x="24" y="426">· 单模态访视：不能用于训练</text>
+  </g>
+
+  <!-- ===================== 右：本文的多智能体框架 ===================== -->
+  <g id="ours">
+    <rect x="338" y="8" width="654" height="434" rx="8" fill="#ffffff" stroke="#c9ccd1"/>
+    <text class="t c" x="665" y="31">本文：多智能体协商（替换融合 Transformer）</text>
+    <text class="xs c" x="405" y="54">数据层</text>
+    <text class="xs c" x="605" y="54">智能体层</text>
+
+    <!-- 数据层：三堆访视 -->
+    <g id="data">
+      <rect x="356" y="74" width="98" height="40" rx="4" fill="#ece8f6" stroke="#7f6eb5"/>
+      <rect x="353" y="77" width="98" height="40" rx="4" fill="#ece8f6" stroke="#7f6eb5"/>
+      <rect x="350" y="80" width="98" height="40" rx="4" fill="#ece8f6" stroke="#7f6eb5" stroke-width="1.3"/>
+      <text class="h c" x="399" y="97">只有 MRI</text>
+      <text class="s c" x="399" y="113">的访视</text>
+
+      <rect x="356" y="189" width="98" height="40" rx="4" fill="#eef0f2" stroke="#5f656d"/>
+      <rect x="353" y="192" width="98" height="40" rx="4" fill="#eef0f2" stroke="#5f656d"/>
+      <rect x="350" y="195" width="98" height="40" rx="4" fill="#eef0f2" stroke="#5f656d" stroke-width="1.3"/>
+      <text class="h c" x="399" y="212">配对访视</text>
+      <text class="s c" x="399" y="228">MRI + 蛋白</text>
+
+      <rect x="356" y="304" width="98" height="40" rx="4" fill="#fbeee2" stroke="#e08a3c"/>
+      <rect x="353" y="307" width="98" height="40" rx="4" fill="#fbeee2" stroke="#e08a3c"/>
+      <rect x="350" y="310" width="98" height="40" rx="4" fill="#fbeee2" stroke="#e08a3c" stroke-width="1.3"/>
+      <text class="h c" x="399" y="327">只有蛋白</text>
+      <text class="s c" x="399" y="343">的访视</text>
+    </g>
+
+    <!-- 训练数据流 -->
+    <path d="M451,100 H518" stroke="#7f6eb5" stroke-width="1.4" marker-end="url(#aP)"/>
+    <path d="M451,330 H518" stroke="#e08a3c" stroke-width="1.4" marker-end="url(#aO)"/>
+    <path d="M451,215 H518" stroke="#5f656d" stroke-width="1.4" marker-end="url(#aG)"/>
+    <path d="M452,206 L517,122" stroke="#5f656d" stroke-width="1.4" marker-end="url(#aG)"/>
+    <path d="M452,224 L517,308" stroke="#5f656d" stroke-width="1.4" marker-end="url(#aG)"/>
+
+    <!-- 智能体层 -->
+    <g id="agents">
+      <rect x="520" y="72" width="170" height="56" rx="6" fill="#ece8f6" stroke="#7f6eb5" stroke-width="1.6"/>
+      <text class="h c" x="605" y="92">MRI 智能体</text>
+      <text class="s c" x="605" y="108">多尺度 CNN + SE + 分类头</text>
+      <text class="xs c" x="605" y="122">训练：配对 + 只有 MRI</text>
+
+      <rect x="520" y="187" width="170" height="56" rx="6" fill="#e7eef6" stroke="#4c78a8" stroke-width="1.6"/>
+      <text class="h c" x="605" y="207">调解智能体</text>
+      <text class="s c" x="605" y="223">CAPPM 结构（跨模态）</text>
+      <text class="xs c" x="605" y="237">训练：只有配对</text>
+
+      <rect x="520" y="302" width="170" height="56" rx="6" fill="#fbeee2" stroke="#e08a3c" stroke-width="1.6"/>
+      <text class="h c" x="605" y="322">蛋白智能体</text>
+      <text class="s c" x="605" y="338">MLP + 分类头</text>
+      <text class="xs c" x="605" y="352">训练：配对 + 只有蛋白</text>
+    </g>
+
+    <!-- 编码器初始化 -->
+    <path d="M590,128 V185" stroke="#7f6eb5" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#aP)"/>
+    <path d="M590,302 V245" stroke="#e08a3c" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#aO)"/>
+    <text class="xs" x="597" y="160">初始化编码器</text>
+    <text class="xs" x="597" y="278">初始化编码器</text>
+
+    <!-- LLM 知识智能体（离线） -->
+    <rect x="470" y="382" width="238" height="50" rx="6" fill="#faf3dc" stroke="#c9a227" stroke-width="1.3" stroke-dasharray="5 3"/>
+    <text class="h c" x="589" y="402">LLM 知识智能体（Qwen3.5-9B）</text>
+    <text class="xs c" x="589" y="421">离线给蛋白打先验 s；消融无增益，未纳入</text>
+    <path d="M650,382 V360" stroke="#c9a227" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#aY)"/>
+    <text class="xs" x="656" y="376">先验 s</text>
+
+    <!-- 图例 -->
+    <path d="M352,394 H382" stroke="#5f656d" stroke-width="1.4" marker-end="url(#aG)"/>
+    <text class="xs" x="388" y="398">训练数据</text>
+    <path d="M352,418 H382" stroke="#5f656d" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#aG)"/>
+    <text class="xs" x="388" y="422">初始化 / 先验</text>
+
+    <!-- ===== 协商层 ===== -->
+    <g id="negotiation">
+      <rect x="718" y="62" width="266" height="310" rx="8" fill="#d1495b" fill-opacity="0.05" stroke="#d1495b" stroke-dasharray="5 3"/>
+      <text class="xs c" x="851" y="54" style="fill:#d1495b">协商层（推理时逐样本）</text>
+      <text class="xs e" x="976" y="80">u：归一化熵（不确定度）</text>
+
+      <!-- ① 提案（MRI） -->
+      <path d="M690,100 H860 V116" fill="none" stroke="#7f6eb5" stroke-width="1.4" marker-end="url(#aP)"/>
+      <text class="s" x="728" y="95">① 提案 <tspan class="i">p</tspan><tspan class="sub" dy="3">mri</tspan><tspan dy="-3">, </tspan><tspan class="i">u</tspan><tspan class="sub" dy="3">mri</tspan></text>
+
+      <!-- ① 提案（蛋白） -->
+      <path d="M690,330 H728 V148 H738" fill="none" stroke="#e08a3c" stroke-width="1.4" marker-end="url(#aO)"/>
+      <text class="s" x="734" y="318">① 提案 <tspan class="i">p</tspan><tspan class="sub" dy="3">pro</tspan><tspan dy="-3">, </tspan><tspan class="i">u</tspan><tspan class="sub" dy="3">pro</tspan></text>
+
+      <!-- ② 共识 -->
+      <rect x="740" y="118" width="232" height="46" rx="5" fill="#ffffff" stroke="#d1495b" stroke-width="1.3"/>
+      <text class="h c" x="856" y="137">② 共识：按 1−u 加权平均</text>
+      <text class="s c" x="856" y="157"><tspan class="i" text-decoration="overline">p</tspan> = Σ (1−<tspan class="i">u</tspan><tspan class="sub" dy="3">k</tspan><tspan dy="-3">) </tspan><tspan class="i">p</tspan><tspan class="sub" dy="3">k</tspan><tspan dy="-3"> / Σ (1−</tspan><tspan class="i">u</tspan><tspan class="sub" dy="3">k</tspan><tspan dy="-3">)</tspan></text>
+
+      <!-- ③ 冲突检测 -->
+      <path d="M860,164 V174" stroke="#d1495b" stroke-width="1.4" marker-end="url(#aR)"/>
+      <path d="M860,176 L926,206 L860,236 L794,206 Z" fill="#ffffff" stroke="#d1495b" stroke-width="1.3"/>
+      <text class="h c" x="860" y="203">③ 冲突？</text>
+      <text class="xs c" x="860" y="219">argmax 不同</text>
+
+      <!-- 一致 → 输出共识 -->
+      <path d="M926,206 H974 V346 H962" fill="none" stroke="#d1495b" stroke-width="1.4" marker-end="url(#aR)"/>
+      <text class="s" x="930" y="199">一致</text>
+      <text class="s" x="910" y="227"><tspan>输出 </tspan><tspan class="i" text-decoration="overline">p</tspan></text>
+
+      <!-- 冲突 → ④ 调解 -->
+      <path d="M860,236 V253" stroke="#d1495b" stroke-width="1.4" marker-end="url(#aR)"/>
+      <text class="s" x="866" y="250">冲突</text>
+      <rect x="760" y="255" width="200" height="42" rx="5" fill="#e7eef6" stroke="#4c78a8" stroke-width="1.3"/>
+      <text class="h c" x="860" y="272">④ 请调解智能体</text>
+      <text class="s c" x="860" y="290"><tspan class="i">p</tspan> = ½ (<tspan class="i" text-decoration="overline">p</tspan> + <tspan class="i">p</tspan><tspan class="sub" dy="3">med</tspan><tspan dy="-3">)</tspan></text>
+
+      <!-- 调解智能体输出（跨过蛋白提案线） -->
+      <path d="M690,215 H722 A6,6 0 0 1 734,215 H748 V276 H758" fill="none" stroke="#4c78a8" stroke-width="1.4" marker-end="url(#aB)"/>
+
+      <!-- 输出 -->
+      <path d="M860,297 V328" stroke="#d1495b" stroke-width="1.4" marker-end="url(#aR)"/>
+      <rect x="760" y="330" width="200" height="32" rx="5" fill="#fbe9ec" stroke="#d1495b" stroke-width="1.4"/>
+      <text class="h c" x="860" y="351">最终诊断 CTL / MCI / AD</text>
+    </g>
+
+    <!-- 缺模态 -->
+    <rect x="718" y="382" width="266" height="50" rx="6" fill="#f6f7f8" stroke="#8d939b" stroke-dasharray="4 3"/>
+    <text class="h c" x="851" y="402">缺模态：只有一种模态时</text>
+    <text class="s c" x="851" y="421">由对应的模态智能体直接作答</text>
+  </g>
+</svg>
