@@ -1,6 +1,8 @@
-# cappm-negotiation: negotiating modality agents for MRI + plasma-proteomics Alzheimer's diagnosis
+# AgreeMed: agree, else mediate — modality agents for MRI + plasma-proteomics Alzheimer's diagnosis
 
-Course project for *Multimodal Machine Learning (MML 2026)*. We replace the fusion Transformer of [CAPPM](https://github.com/xu12341223/cappm) (HEALNet cross-attention + MMPareto gradient-conflict handling) with a small multi-agent system:
+Course project for *Multimodal Machine Learning (MML 2026)*. We replace the fusion Transformer of [CAPPM](https://github.com/xu12341223/cappm) (HEALNet cross-attention + MMPareto gradient-conflict handling) with **AgreeMed** (*Agree, else Mediate*), a small multi-agent system. The name is the inference rule: when the two modality agents agree, take their consensus; only when they conflict, call a mediator.
+
+AgreeMed has three parts:
 
 - an **MRI agent** and a **protein agent** that are each trained on *every* visit of their own modality. CAPPM can only use visits where both modalities are present. In the course data, single-modality visits outnumber paired visits by 0.6–8×.
 - a **mediator agent**: CAPPM itself, with its encoders initialised from the two modality agents;
@@ -42,7 +44,7 @@ There are six CAPPM tasks: ANMerge and ADNI, each with diagnosis (3-class), earl
 | CAPPM | 0.455 | 0.367 | 0.224 | 0.583 | 0.293 | 0.231 | 0.359 |
 | C+pre (fair control: CAPPM + agent-pretrained encoders) | 0.399 | 0.420 | 0.226 | 0.607 | 0.814 | 0.321 | 0.465 |
 | Two agents, plain average | 0.452 | 0.357 | 0.261 | 0.553 | 0.703 | 0.319 | 0.441 |
-| **Negotiation (ours)** | 0.440 | 0.399 | 0.256 | 0.636 | 0.751 | 0.365 | **0.474** |
+| **AgreeMed (ours)** | 0.440 | 0.399 | 0.256 | 0.636 | 0.751 | 0.365 | **0.474** |
 
 **Paired bootstrap** over test visits: 2,000 resamples, 95% CI, six tasks pooled with equal weight.
 
@@ -54,7 +56,7 @@ There are six CAPPM tasks: ANMerge and ADNI, each with diagnosis (3-class), earl
 Honest reading:
 
 - **The gain over CAPPM is significant, but it mostly comes from data.** Letting each modality use all of its visits matters most; CAPPM given the same unpaired data through pretraining (C+pre) recovers most of the gain.
-- **Negotiation adds a small, consistent improvement.** In cross-validation the mean macro-F1 is 0.479 vs 0.447 for C+pre, and negotiation beats CAPPM in 86 of 108 runs.
+- **The AgreeMed rule adds a small, consistent improvement.** In cross-validation the mean macro-F1 is 0.479 vs 0.447 for C+pre, and AgreeMed beats CAPPM in 86 of 108 runs.
 - **Its clearest extra value is missing-modality inference.** On test, when only MRI is given, macro-F1 is 0.375 vs 0.255 for CAPPM's unimodal head. In development, the modality agents beat CAPPM's unimodal heads in all 12 task × missing-modality settings.
 - **Test folds are tiny.** The standard deviation across seeds is 0.03–0.21.
 

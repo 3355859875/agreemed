@@ -90,7 +90,7 @@
   <!-- ===================== 右：本文的多智能体框架 ===================== -->
   <g id="ours">
     <rect x="338" y="8" width="654" height="434" rx="8" fill="#ffffff" stroke="#c9ccd1"/>
-    <text class="t c" x="665" y="31">本文：多智能体协商（替换融合 Transformer）</text>
+    <text class="t c" x="665" y="31">本文：AgreeMed 多智能体（替换融合 Transformer）</text>
     <text class="xs c" x="405" y="54">数据层</text>
     <text class="xs c" x="605" y="54">智能体层</text>
 

@@ -60,7 +60,7 @@ def load(tag):
 
 
 ARMS = [("Cat", "Concat"), ("Cnc", "CAPPM−conf"), ("C", "CAPPM"), ("P", "P 配对晚融合"), ("Cpre", "C+pre 公平对照"),
-        ("U", "U 平均"), ("NEG", "协商（本文）")]
+        ("U", "U 平均"), ("NEG", "AgreeMed（本文）")]
 
 
 def _main(tag, name, title):
@@ -207,7 +207,7 @@ def fig_bubble():
            ("CAPPM", secs["C"], pm("C"), f1("C"), C["C"]), ("P 配对晚融合", secs["P"], pm("mri_agent") + pm("pro_agent"), f1("P"), C["P"]),
            ("U 平均", secs["U_mri"] + secs["U_pro"], pm("mri_agent") + pm("pro_agent"), f1("U"), C["U"]),
            ("C+pre 公平对照", secs["U_mri"] + secs["U_pro"] + secs["Cpre"], pm("Cpre"), f1("Cpre"), C["Cpre"]),
-           ("协商（本文）", secs["U_mri"] + secs["U_pro"] + secs["Cpre"], pm("mri_agent") + pm("pro_agent") + pm("Cpre"), f1("NEG"), C["NEG"])]
+           ("AgreeMed（本文）", secs["U_mri"] + secs["U_pro"] + secs["Cpre"], pm("mri_agent") + pm("pro_agent") + pm("Cpre"), f1("NEG"), C["NEG"])]
     fig, ax = plt.subplots(figsize=(5.8, 3.4))
     for name, x, p, y, col in pts:
         ax.scatter(x, y, s=bsize(p), color=col, alpha=0.85, edgecolor="#333", lw=0.5, zorder=3)
@@ -217,7 +217,7 @@ def fig_bubble():
         x = secs["U_mri"] + secs["U_pro"] + secs["Cpre"] + m["seconds"] / 6
         y = np.mean([E["knowledge"][t]["NEG_K1"]["mean"] for t in TASKS])
         ax.scatter(x, y, s=bsize(9e9 + pm("mri_agent") + pm("pro_agent") + pm("Cpre")), color=C["LLM"], alpha=0.5, edgecolor="#333", lw=0.5, zorder=2)
-        ax.annotate(f"协商 + LLM 知识（9B，{m['total_prompt_tokens'] / 1e3:.0f}k token）", (x, y), xytext=(6, -10), textcoords="offset points", fontsize=7.5)
+        ax.annotate(f"AgreeMed + LLM 知识（9B，{m['total_prompt_tokens'] / 1e3:.0f}k token）", (x, y), xytext=(6, -10), textcoords="offset points", fontsize=7.5)
     ax.set_xscale("log")
     ax.set_xlabel("训练开销：每任务每轮的 GPU 秒（对数轴，RTX 4090，多进程并发实测）")
     ax.set_ylabel("6 任务平均宏 F1（6 折 CV）")
@@ -350,7 +350,7 @@ def fig_radar():
     fig = plt.figure(figsize=(8.6, 3.9))
     ax1 = fig.add_subplot(1, 2, 1, projection="polar")
     ang = _radar_axes(ax1, [TN[t] for t in TASKS], rmax=0.9, ticks=(0.2, 0.4, 0.6, 0.8))
-    for a, lab, ls in (("C", "CAPPM", "--"), ("Cpre", "C+pre 公平对照", "-"), ("U", "U 平均", ":"), ("NEG", "协商（本文）", "-")):
+    for a, lab, ls in (("C", "CAPPM", "--"), ("Cpre", "C+pre 公平对照", "-"), ("U", "U 平均", ":"), ("NEG", "AgreeMed（本文）", "-")):
         v = [S[t]["mean"]["f1"][a] for t in TASKS]
         ax1.plot(ang, v + v[:1], ls, color=C[a], lw=1.6 if a == "NEG" else 1.1, label=lab)
         ax1.fill(ang, v + v[:1], color=C[a], alpha=0.12 if a in ("NEG", "C") else 0.04)
@@ -361,7 +361,7 @@ def fig_radar():
     dims = ["宏 F1", "准确率", "宏 AUROC", "只给 MRI\n宏 F1", "只给蛋白\n宏 F1", "种子稳定性\n1 − σ"]
     ang = _radar_axes(ax2, dims, rmax=1.0)
     prof = {"C": ("C", "C_hm", "C_hp"), "Cpre": ("Cpre", "Cpre_hm", "Cpre_hp"), "NEG": ("NEG", "U_mri", "U_pro")}
-    names = {"C": "CAPPM", "Cpre": "C+pre 公平对照", "NEG": "协商（本文）"}
+    names = {"C": "CAPPM", "Cpre": "C+pre 公平对照", "NEG": "AgreeMed（本文）"}
     for a, (k, km, kp) in prof.items():
         m = lambda met, key: np.mean([S[t]["mean"][met][key] for t in TASKS])
         v = [m("f1", k), m("acc", k), m("auroc", k), m("f1", km), m("f1", kp), 1 - np.mean([S[t]["sd_f1"][k] for t in TASKS])]
@@ -398,7 +398,7 @@ def fig_seeds():
 def fig_confusion():
     """测试折混淆矩阵（4 个三分类诊断任务 × 5 种子合并，按真实类别行归一化）。"""
     from matplotlib.colors import LinearSegmentedColormap
-    arms = [("C", "CAPPM"), ("Cpre", "C+pre 公平对照"), ("NEG", "协商（本文）")]
+    arms = [("C", "CAPPM"), ("Cpre", "C+pre 公平对照"), ("NEG", "AgreeMed（本文）")]
     M = {a: np.zeros((3, 3)) for a, _ in arms}
     for t in DIAG:
         for r in _final_runs(t):
@@ -432,7 +432,7 @@ def fig_confusion():
 def fig_winrate():
     """开发阶段两两胜率热图：格子 (i, j) = 108 次运行（6 任务 × 6 轮 × 3 种子）中方法 i 宏 F1 高于方法 j 的比例（平局记 0.5）。"""
     arms = [("Cat", "Concat"), ("Cnc", "CAPPM−conf"), ("C", "CAPPM"), ("P", "P 晚融合"), ("Cpre", "C+pre"),
-            ("U", "U 平均"), ("UW", "U-uw"), ("All3", "All3"), ("NEG", "协商（本文）")]
+            ("U", "U 平均"), ("UW", "U-uw"), ("All3", "All3"), ("NEG", "AgreeMed（本文）")]
     F = []
     for t in TASKS:
         for p_ in sorted((RES / "main" / t).glob("r*_s*.json")):
